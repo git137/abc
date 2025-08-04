@@ -3,6 +3,7 @@
 use App\Http\Controllers\admin\AdminAuthController;
 use App\Http\Controllers\admin\BannerController;
 use App\Http\Controllers\admin\CourseController;
+use App\Http\Controllers\api\AuthController;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\UploadController;
 use App\Http\Middleware\AdminEnsureRoleIsValid;
@@ -50,6 +51,20 @@ Route::middleware(AdminEnsureRoleIsValid::class)->group(function () {
 Route::get('/index', function () {
     return date('Y-m-d H:i:s');
 });
+
+
+Route::post('/login', [AuthController::class, 'login']);
+Route::post('/sendLoginCode', [AuthController::class, 'sendLoginCode']);
+
+
+
+
+
+
+
+
+
+
 
 Route::post('/upload', TestController::class . '@upload');
 Route::get('/getVideo', TestController::class . '@getVideo');
